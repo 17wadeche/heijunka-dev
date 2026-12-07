@@ -68,7 +68,7 @@ def load_data(path: Path) -> pd.DataFrame:
 
 
 st.set_page_config(page_title="Enterprise Dashboard", layout="wide")
-st.title("Enterprise Dashboard")
+st.title("Enterprise Capacity Allocation")
 st.caption("Metrics and trends from the combined team dataset.")
 
 try:
@@ -110,7 +110,8 @@ with portfolio:
                 team_data = team_data[team_data["ou"] == selected_ou]
                 selection = selected_ou
             else:
-                team_set = set([t["team"] for t in filtered_ous])
+                filtered_teams = get_teams_from_org_config("ou", selected_ou)
+                team_set = set([t["team"] for t in filtered_teams])
                 selected_team = st.selectbox("Teams", team_set)
                 team_data = team_data[team_data["team"] == selected_team]
                 selection = selected_team
