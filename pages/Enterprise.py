@@ -52,7 +52,7 @@ def get_teams_from_org_config(level: str, value: str):
   return teams
 
 
-@st.cache_data(show_spinner="Loading team data...")
+@st.cache_data(show_spinner="Loading team data...", ttl=3600)
 def load_data(path: Path) -> pd.DataFrame:
     data = pd.read_csv(path)
     required_columns = {"portfolio", "period_date", *NUMERIC_COLUMNS}
@@ -86,6 +86,10 @@ team_data = data.copy()
 # Create Enterprise, Portfolio, OU selector
 options = ["Enterprise", "Portfolio", "OU", "Team"]
 portfolios = ["Neuroscience", "CRM", "MS", "IV"]
+
+if st.button("Refresh Data"):
+    st.cache_data.clear()
+    st.rerun()
 
 portfolio, dates = st.columns(2)
 selection = ""
