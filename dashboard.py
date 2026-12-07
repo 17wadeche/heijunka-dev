@@ -211,6 +211,22 @@ def create_page(page_title: str, caption: str, file_path: str):
     div[data-testid="stMetricValue"]{ text-align: center !important; width: 100%; }
     </style>
     """,
+    """
+    <style>
+    /* Pull the help tooltip icon directly next to the metric label text */
+    [data-testid="stMetricLabel"] {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+
+    /* Prevent the label wrapper from stretching across the full width */
+    [data-testid="stMetricLabel"] > div {
+        width: fit-content;
+    }
+    </style>
+    """,
     unsafe_allow_html=True,
   )
 
