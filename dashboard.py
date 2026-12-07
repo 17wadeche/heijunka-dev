@@ -171,7 +171,7 @@ def create_page(page_title: str, caption: str, file_path: str):
   a5.metric(
     "Actual UPLH",
     round(avg_uplh, 1),
-    help="UPLH: Units Per Labor Hour (Actual Output / Total WIP Hours)"
+    help="Units Per Labor Hour (Actual Output / Total WIP Hours)"
   )
   #a6.metric(
   #  "Closures*",
