@@ -5,7 +5,7 @@ DATA_PATH = Path(__file__).resolve().parent.parent / "team_data" / "ms_wip_teamd
 dashboard = importlib.import_module("dashboard")
 # Initialize page
 dashboard.create_page(
-    "MS Heijunka Metrics Dashboard",
+    "Medical Surgical Capacity Allocation",
     "Metrics and trends from the individual teams.",
     DATA_PATH
 )

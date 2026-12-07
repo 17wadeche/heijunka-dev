@@ -5,7 +5,7 @@ DATA_PATH = Path(__file__).resolve().parent.parent / "team_data" / "crm_wip_team
 dashboard = importlib.import_module("dashboard")
 # Initialize page
 dashboard.create_page(
-    "CRM Heijunka Metrics Dashboard",
+    "Cardiac Rhythm Management Capacity Allocation",
     "Metrics and trends from the individual teams.",
     DATA_PATH
 )

@@ -5,7 +5,7 @@ DATA_PATH = Path(__file__).resolve().parent.parent / "team_data" / "neuroscience
 dashboard = importlib.import_module("dashboard")
 # Initialize page
 dashboard.create_page(
-    "NS Heijunka Metrics Dashboard",
+    "Neuroscience Capacity Allocation",
     "Metrics and trends from the individual teams.",
     DATA_PATH
 )
