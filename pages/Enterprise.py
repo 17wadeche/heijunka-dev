@@ -227,7 +227,7 @@ p4.metric(
 )
 p5.metric(
     "**Unaccounted** % remaining",
-    fr"{round(avg_unaccounted,1)*100}%",
+    fr"{round(avg_unaccounted,2)*100}%",
 )
 st.divider()
 
