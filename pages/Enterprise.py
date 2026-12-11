@@ -173,8 +173,8 @@ total_completed = sans_nones(filtered["completed_hours"]).sum()
 total_nonwip = sans_nones(filtered["total_non_wip_hours"]).sum()
 total_ooo = sans_nones(filtered["ooo_hours"]).sum()
 # averages
-unaccounted_hrs = sans_nones(team_data["unaccounted_hrs"]).sum()
-total_hours = sans_nones(team_data["hc_in_wip"]).sum() * 40
+unaccounted_hrs = sans_nones(filtered["unaccounted_hrs"]).sum()
+total_hours = sans_nones(filtered["hc_in_wip"]).sum() * 40
 avg_unaccounted = unaccounted_hrs/total_hours
 
 total_hc = filtered["hc_in_wip"].sum()
@@ -209,12 +209,12 @@ c3.metric(
 )
 c4.metric(
     "Avg **OOO** Weekly Hours",
-    round(team_data["ooo_hours"].mean(), 1),
+    round(filtered["ooo_hours"].mean(), 1),
 )
 unacc_pct = filtered
 c5.metric(
     "Avg **Unaccounted** Weekly Hours",
-    round(team_data["unaccounted_hrs"].mean(), 1),
+    round(filtered["unaccounted_hrs"].mean(), 1),
 )
 _, _, p3, p4, p5, _, _ = st.columns([.8, .8, 1.2, 1.2, 1.2, 1.0, 0.5])
 p3.metric(
@@ -223,7 +223,7 @@ p3.metric(
 )
 p4.metric(
     "**OOO** % of week",
-    fr"{round(team_data["ooo_pct"].mean(),1)*100}%",
+    fr"{round(filtered["ooo_pct"].mean(),1)*100}%",
 )
 p5.metric(
     "**Unaccounted** % remaining",
@@ -264,7 +264,7 @@ base = alt.Chart(team_data).encode(
 )
 line = base.mark_line(strokeWidth=3).encode()
 points = base.mark_circle(size=80).encode()
-latest_point = alt.Chart(filtered).mark_circle(
+latest_point = alt.Chart(team_data).mark_circle(
     size=180,
     filled=True,
 ).encode(
