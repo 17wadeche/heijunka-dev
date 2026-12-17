@@ -230,7 +230,16 @@ p5.metric(
     fr"{round(avg_unaccounted,2)*100}%",
 )
 st.divider()
+st.subheader("Non-WIP Pareto")
+# Create Pareto for Non-WIP categories
+# Show top non-WIP categories
+# Pull categories from filtered, columns: project, other, audit_capa, cqe_training, cqxm_training, meeting
+nonwip_cols = ["project", "other", "audit_capa", "cqe_training", "cqxm_training", "meeting"]
+nonwip_sum = filtered[nonwip_cols].sum()
+st.write(nonwip_sum)
+st.bar_chart(nonwip_sum)
 
+st.divider()
 st.subheader(fr"{selection} WIP Pct Trend")
 base = alt.Chart(team_data).encode(
     x=alt.X(
